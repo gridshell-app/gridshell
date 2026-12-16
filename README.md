@@ -68,6 +68,8 @@ claude mcp add gridshell-sheets -- gridshell-mcp --port 3010
 
 **If you want to add your own tools**, don't edit the installed copy of `gridshell/mcp_grid.py` in place - a future `pip install --upgrade gridshell` overwrites it and your tool disappears. Copy the file out to your own location, edit that copy, and point your MCP config entry at it instead.
 
+A tool can also live in its own small MCP server, registered next to `gridshell-mcp`. [`colorcode_mcp.py`](https://github.com/gridshell-app/gridshell/blob/main/examples/colorcode_mcp.py) is an example: color coding for financial models.
+
 ## Using the Python client
 
 No configuration is needed to target the right document or authenticate when running from inside a document's own embedded terminal - pass `port=` only if the server isn't on the default 3000, and `SheetsClient()` picks up which document to talk to, and the credentials to use, from the environment automatically. Outside of that (a standalone script, a different machine), see [Python Client](https://gridshell.app/library/python-client/) for the full set of constructor options.
