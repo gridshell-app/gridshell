@@ -3,6 +3,7 @@ starts it from Settings."""
 
 import asyncio
 import atexit
+import errno
 import json
 import os
 import signal
@@ -16,6 +17,7 @@ from urllib.parse import urlparse
 import websockets
 from websockets.asyncio.server import ServerConnection, serve
 
+from .. import __version__
 from .bridge import HostBridge
 from .common import DEFAULT_MAX_MESSAGE_BYTES, keys_match, log
 from .terminal.hub import AuthFrame, TerminalDefaults, TerminalHub
@@ -237,10 +239,20 @@ async def main(settings: Settings) -> None:
                 f"(--cert-path {settings.cert_path}, --key-path {settings.key_path}): {exc}"
             )
 
-    async with serve(
-        router, settings.host, settings.port, ssl=ssl_context, max_size=max_message_bytes
-    ):
+    try:
+        server = await serve(
+            router, settings.host, settings.port, ssl=ssl_context, max_size=max_message_bytes
+        )
+    except OSError as exc:
+        if exc.errno != errno.EADDRINUSE:
+            raise
+        sys.exit(
+            f"Port {settings.port} on {settings.host} is already in use - another "
+            "gridshell-server may be running. Use --port to pick a different port."
+        )
+    async with server:
         scheme = "wss" if settings.use_wss else "ws"
+        print(f"GridShell server {__version__}")
         print(f"Terminal server (Python) running at {scheme}://{settings.host}:{settings.port}")
         if settings.auth_token:
             # Token never printed, see cli.resolve_flags()'s clipboard-or-refuse handling.

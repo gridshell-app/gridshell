@@ -1,5 +1,7 @@
 # gridshell
 
+<!-- mcp-name: io.github.gridshell-app/gridshell -->
+
 Run your own CLI coding agent from inside Google Sheets. [GridShell](https://gridshell.app) puts a real terminal in a sheet sidebar, so you start the agent there, watch it work on the spreadsheet you have open, and type to it in the same place. It can act on your current selection as well as on named ranges, which makes it easy to build a sheet step by step.
 
 - **Authorization goes through the add-on** you install from the [Google Workspace Marketplace](https://workspace.google.com/marketplace/app/gridshell/656676222795), so no separate authorization credentials are required. An agent can access only your current spreadsheet.
@@ -146,7 +148,7 @@ pip install -e ".[dev]"
 pytest
 ```
 
-`tests/test_sheets_client.py` runs against a fake in-process `/mcp`-shaped WebSocket server - no real `gridshell-server` or spreadsheet needed. `tests/test_conformance.py` exercises `gridshell.server` itself as a black box over real WebSocket connections, against a fake PTY (no real shell) - validates the `/terminal` + `/host` + `/mcp` wire protocol against the JSON Schemas in `schemas/`. `tests/test_mcp_grid.py` covers `build_runtime_config()` and the MCP tool-argument validation in `mcp_grid.py`.
+`tests/test_sheets_client.py` runs against a fake in-process `/mcp`-shaped WebSocket server - no real `gridshell-server` or spreadsheet needed. `tests/test_conformance.py` exercises `gridshell.server` itself as a black box over real WebSocket connections, against a fake PTY (no real shell) - validates the `/terminal` + `/host` + `/mcp` wire protocol against the JSON Schemas in `schemas/`. `tests/test_mcp_grid.py` covers `build_runtime_config()` and the MCP tool-argument validation in `mcp_grid.py`. `tests/test_hello.py` covers the server's `hello` message, including its PTY build field for older `pywinpty` versions.
 
 ## More
 

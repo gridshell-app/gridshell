@@ -21,7 +21,7 @@ from .exceptions import (
 )
 from .sheets import SheetsClient
 
-__version__ = "1.0.0b5"
+__version__ = "1.0.0"
 
 __all__ = [
     "SheetsClient",

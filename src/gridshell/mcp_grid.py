@@ -284,7 +284,8 @@ RUNBATCH_GUIDE = (
     'A few methods need an actual enum constant, not a JSON-representable value - e.g. EmbeddedChartBuilder.setChartType() rejects a plain string like "COLUMN" or even "Charts.ChartType.COLUMN" (still just a string either way). Use a { "__enum": "Charts.ChartType.COLUMN" } marker (double underscore, same convention as __chain) in place of that argument - a bare "enum" key without the underscores is rejected with a clear error rather than silently doing nothing.\n\n'
     "Supported paths:\n"
     "- Charts.ChartType.*: AREA, BAR, BUBBLE, CANDLESTICK, COLUMN, COMBO, GAUGE, GEO, HISTOGRAM, LINE, ORG, PIE, RADAR, SCATTER, SPARKLINE, STEPPED_AREA, TABLE, TIMELINE, TREEMAP, WATERFALL\n"
-    "- SpreadsheetApp.PivotTableSummarizeFunction.*: SUM, COUNTA, COUNT, COUNTUNIQUE, AVERAGE, MAX, MIN, MEDIAN, PRODUCT, STDEV, STDEVP, VAR, VARP, CUSTOM\n\n"
+    "- SpreadsheetApp.PivotTableSummarizeFunction.*: SUM, COUNTA, COUNT, COUNTUNIQUE, AVERAGE, MAX, MIN, MEDIAN, PRODUCT, STDEV, STDEVP, VAR, VARP, CUSTOM\n"
+    "- SpreadsheetApp.BorderStyle.* (the last argument of setBorder): DOTTED, DASHED, SOLID, SOLID_MEDIUM, SOLID_THICK, DOUBLE\n\n"
     "An unrecognized path is rejected with a clear error rather than silently resolving to something else.\n\n"
     "Example - insert a new column chart of B1:C13 at cell E2:\n"
     '  {"ops": [{"chain": [{"method": "getActiveSheet", "args": []}, {"method": "insertChart", "args": [{"__chain": [{"method": "getActiveSheet", "args": []}, {"method": "newChart", "args": []}, {"method": "setChartType", "args": [{"__enum": "Charts.ChartType.COLUMN"}]}, {"method": "addRange", "args": [{"__chain": [{"method": "getActiveSheet", "args": []}, {"method": "getRange", "args": ["B1:C13"]}]}]}, {"method": "setPosition", "args": [2, 5, 0, 0]}, {"method": "build", "args": []}]}]}]}]}\n\n'
@@ -483,7 +484,7 @@ async def main() -> None:
     connection = HostConnection(url, connect_auth)
     server = Server(
         "gridshell-mcp",
-        version="1.0.0b5",
+        version="1.0.0",
         on_list_tools=on_list_tools,
         on_call_tool=on_call_tool,
     )

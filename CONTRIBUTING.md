@@ -12,7 +12,7 @@ Welcome for either component, via GitHub issues. Please include:
 
 ## Code contributions
 
-**Not accepted yet.** GridShell is early (currently a beta release) and solo-maintained, with a security-sensitive surface (it spawns a real interactive shell) - reviewing outside code changes carefully takes time this project doesn't have the process for yet. This will be revisited once there's a stable, non-beta release. Feel free to open an issue to discuss an idea in the meantime; it just won't be merged as a PR yet.
+**Not accepted yet.** GridShell is solo-maintained, with a security-sensitive surface (it spawns a real interactive shell) - reviewing outside code changes carefully takes time this project doesn't have the process for yet. Feel free to open an issue to discuss an idea in the meantime; it just won't be merged as a PR yet.
 
 ## Reporting a security vulnerability
 

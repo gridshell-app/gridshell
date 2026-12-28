@@ -29,14 +29,15 @@ from mcp.server.stdio import stdio_server
 
 from gridshell import mcp_grid
 
-# borderStyle is "Solid" or "None": runBatch cannot select dotted or dashed borders.
+# borderStyle is "None" or a key of BORDER_STYLES.
+BORDER_STYLES = {"Solid": "SOLID", "Dotted": "DOTTED", "Dashed": "DASHED"}
 DEFAULTS = {
     "inputs": {
         "fontColor": "#0000ff",
         "fillColor": "#ffff99",
         "noFill": False,
         "borderColor": "#cccccc",
-        "borderStyle": "Solid",
+        "borderStyle": "Dotted",
     },
     "formulas": {
         "fontColor": "#000000",
@@ -63,12 +64,13 @@ TOOL = types.Tool(
     name="colorCode",
     description=(
         "Color-code numbers and formulas in a range of the Google Sheets spreadsheet: typed "
-        "numbers = inputs (blue font, yellow fill, light gray border); formulas black, no fill; "
-        "formulas with a cross-sheet reference green. Text and empty cells are untouched; borders "
-        "of formula cells are cleared only where the cell used to be an input. Run it over label "
+        "numbers = inputs (blue font, yellow fill, light gray dotted border); formulas black, "
+        "no fill; formulas with a cross-sheet reference green. Text and empty cells are "
+        "untouched; borders of formula cells are cleared only where the cell used to be an "
+        "input. Run it over label "
         ".. last series column after EVERY write. `overrides` (optional): "
         "{inputs|formulas|crossSheetLinks: {fontColor, fillColor, noFill, borderColor, "
-        "borderStyle: None|Solid}}, colors as #rrggbb."
+        "borderStyle: None|Solid|Dotted|Dashed}}, colors as #rrggbb."
     ),
     input_schema={
         "type": "object",
@@ -136,8 +138,11 @@ def style_ops(sheet_chain, ranges, style):
 def border_op(sheet_chain, ranges, style):
     draw = style["borderStyle"] != "None"
     color = style["borderColor"] if draw else None
+    line = None
+    if draw:
+        line = {"__enum": f"SpreadsheetApp.BorderStyle.{BORDER_STYLES[style['borderStyle']]}"}
     # top, left, bottom, right, inside vertical, inside horizontal (None = keep)
-    border = step("setBorder", draw, draw, draw, draw, draw, None, color, None)
+    border = step("setBorder", draw, draw, draw, draw, draw, None, color, line)
     return sheet_chain + [step("getRangeList", ranges), border]
 
 
